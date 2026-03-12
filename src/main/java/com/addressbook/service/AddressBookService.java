@@ -19,19 +19,4 @@ public class AddressBookService {
         contactList.add(contact);
         return contact;
     }
-
-    public boolean editContact(String firstName, Contact updatedContact) {
-
-        for (int i = 0; i < contactList.size(); i++) {
-
-            Contact existing = contactList.get(i);
-
-            if (existing.getFirstName().equalsIgnoreCase(firstName)) {
-                contactList.set(i, updatedContact);
-                return true;
-            }
-        }
-
-        return false;
-    }
 }
