@@ -1,4 +1,0 @@
-com\addressbook\AddressBookApplication.class
-com\addressbook\model\Contact.class
-com\addressbook\service\AddressBookService.class
-com\addressbook\controller\AddressBookController.class
