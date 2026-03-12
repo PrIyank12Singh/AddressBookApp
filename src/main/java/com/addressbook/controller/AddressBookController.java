@@ -1,33 +1,25 @@
 package com.addressbook.controller;
 
 import com.addressbook.model.Contact;
-import com.addressbook.service.AddressBookService;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
 @RequestMapping("/addressbook")
 public class AddressBookController {
 
-    private final AddressBookService addressBookService;
+    private List<Contact> contacts = new ArrayList<>();
 
-    public AddressBookController(AddressBookService addressBookService) {
-        this.addressBookService = addressBookService;
-    }
-
-    @GetMapping("/welcome")
-    public String welcome() {
-        return "Welcome to Address Book Program";
-    }
-
-    @GetMapping("/contacts")
+    @GetMapping("/contact")
     public List<Contact> getContacts() {
-        return addressBookService.getContacts();
+        return contacts;
     }
 
     @PostMapping("/contact")
-    public Contact addContact(@RequestBody Contact contact) {
-        return addressBookService.addContact(contact);
+    public String addContact(@RequestBody Contact contact) {
+        contacts.add(contact);
+        return "Contact Added Successfully";
     }
 }
